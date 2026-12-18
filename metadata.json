@@ -1,0 +1,6 @@
+{
+  "name": "PostaLipwa",
+  "description": "Post bidhaa zetu pendwa kwenye mitandao ya kijamii na ulipwe leo papo hapo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

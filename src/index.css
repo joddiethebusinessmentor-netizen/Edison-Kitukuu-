@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sonarRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes subtleFloatPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes sparkTwinkle {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+.animate-spin-modern {
+  animation: spinSlow 0.9s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-modern-reverse {
+  animation: spinReverse 1.3s linear infinite;
+  will-change: transform;
+}
+
+.animate-sonar-wave {
+  animation: sonarRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-spark-twinkle {
+  animation: sparkTwinkle 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-wa-glow {
+  box-shadow: 0 10px 24px -4px rgba(13, 122, 56, 0.65), 0 0 16px rgba(34, 197, 94, 0.45);
+  animation: subtleFloatPulse 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wa-pill-glow {
+  box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.45), 0 0 12px rgba(56, 189, 248, 0.35);
+}
+
+.animate-msg-glow {
+  box-shadow: 0 10px 22px -6px rgba(2, 132, 199, 0.5), 0 0 14px rgba(125, 211, 252, 0.5);
+  animation: subtleFloatPulse 2.8s ease-in-out infinite 0.4s;
+  will-change: transform;
+}
+
+@keyframes glowPulseOpacity {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-glow-steady {
+  animation: glowPulseOpacity 2.2s ease-in-out infinite;
+}
+
+.animate-glow-steady-delay-1 {
+  animation: glowPulseOpacity 2.2s ease-in-out infinite 0.35s;
+}
+
+.animate-glow-steady-delay-2 {
+  animation: glowPulseOpacity 2.2s ease-in-out infinite 0.7s;
+}
+
+.animate-account-glow {
+  box-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.5), 0 0 16px rgba(56, 189, 248, 0.4);
+}
+
+@keyframes fingerNudgeLeft {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes fingerNudgeDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-finger-left {
+  animation: fingerNudgeLeft 0.9s ease-in-out infinite;
+}
+
+.animate-finger-down {
+  animation: fingerNudgeDown 0.9s ease-in-out infinite;
+}
+
+.product-card-opt {
+  content-visibility: auto;
+  contain-intrinsic-size: 180px 310px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-modern,
+  .animate-spin-modern-reverse,
+  .animate-sonar-wave,
+  .animate-spark-twinkle,
+  .animate-wa-glow,
+  .animate-wa-pill-glow,
+  .animate-msg-glow,
+  .animate-glow-steady,
+  .animate-glow-steady-delay-1,
+  .animate-glow-steady-delay-2,
+  .animate-account-glow,
+  .animate-finger-left,
+  .animate-finger-down {
+    animation: none;
+  }
+}
